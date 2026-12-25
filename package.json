@@ -1,0 +1,9 @@
+{
+  "name": "campus-compass",
+  "version": "2.0.0",
+  "description": "Campus Compass - runs with plain Node.js, no XAMPP needed",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=22.13" },
+  "license": "MIT"
+}

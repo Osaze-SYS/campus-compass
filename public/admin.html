@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin | Campus Compass</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div><h1>Campus Compass Admin</h1><p>Manage campus locations</p></div>
+    </div>
+    <div class="top-actions">
+      <a class="admin-link" href="/">View site</a>
+      <button id="logoutBtn" class="admin-link" type="button" hidden>Log out</button>
+    </div>
+  </header>
+
+  <!-- login -->
+  <section id="loginView" class="center" hidden>
+    <form id="loginForm" class="card" autocomplete="on">
+      <h2>Sign in</h2>
+      <label>Username<input name="username" required autocomplete="username"></label>
+      <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+      <p id="loginError" class="error" role="alert"></p>
+      <button class="primary" type="submit">Sign in</button>
+    </form>
+  </section>
+
+  <!-- dashboard -->
+  <section id="dashView" class="dash" hidden>
+    <div class="dash-head">
+      <h2>Locations <span id="total" class="pill">0</span></h2>
+      <button id="addBtn" class="primary" type="button">+ Add location</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Name</th><th>Description</th><th>Coordinates</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- add / edit dialog -->
+  <dialog id="editor">
+    <form id="editForm" method="dialog">
+      <h2 id="editTitle">Add location</h2>
+      <input type="hidden" name="id">
+      <label>Location name<input name="name" maxlength="120" required></label>
+      <label>Description<input name="description" maxlength="500"></label>
+      <div class="two">
+        <label>Latitude<input name="latitude" inputmode="decimal"></label>
+        <label>Longitude<input name="longitude" inputmode="decimal"></label>
+      </div>
+      <p class="hint">Click the map to set the coordinates (switch to Satellite to see the buildings). Only points inside the campus area are accepted.</p>
+      <div id="pickMap"></div>
+      <p id="editError" class="error" role="alert"></p>
+      <div class="actions">
+        <button type="button" id="cancelBtn" class="ghost">Cancel</button>
+        <button type="submit" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/basemaps.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

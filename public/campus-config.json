@@ -1,0 +1,7 @@
+{
+  "name": "Campus Compass",
+  "campus": "University of Abuja, Main Campus",
+  "center": [8.9800, 7.1780],
+  "bounds": [[8.9650, 7.1630], [8.9950, 7.1930]],
+  "initialZoom": 16
+}
